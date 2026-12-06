@@ -13,6 +13,7 @@
       "Bash(systemctl is-active *)"
     ]
   },
+  "cleanupPeriodDays": 365,
   "hooks": {
     "PreToolUse": [
       {
