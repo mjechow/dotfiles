@@ -4,9 +4,11 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ## Packages
 
-| Package  | Stow target  | Contents                                          |
-|----------|--------------|---------------------------------------------------|
-| `claude` | `~/.claude/` | Claude Code global config, hooks, slash commands  |
+| Package                 | Stow target        | Contents                                         |
+|-------------------------|--------------------|--------------------------------------------------|
+| `claude`                | `~/.claude/`       | Claude Code global config, hooks, slash commands |
+| `claude-extras`         | `~/.claude/rules/` | Optional: additional global instructions         |
+| `claude-drink-reminder` | `~/.claude/rules/` | Optional: drink reminder every 2 hours          |
 
 ### claude
 
@@ -31,6 +33,14 @@ Settings (JSON)" → add:
 "chat.useClaudeMdFile": true
 ```
 
+### claude-extras, claude-drink-reminder
+
+Opt-in per machine. Claude Code loads `~/.claude/rules/` in every project, in addition to `CLAUDE.md`.
+
+- `rules/extras.md` — instructions that do not apply on every machine
+- `rules/drink-reminder.md` — has Claude schedule the reminder in each session. It fires only while that
+  session is open and idle, up to 30 minutes late, and once per open session
+
 ## Install
 
 ```bash
@@ -47,6 +57,10 @@ git config filter.claude-settings.clean "jq 'del(.model, .effortLevel, .modelSet
 
 # Stow a package (creates symlinks in ~)
 stow claude
+
+# Optional packages, only on machines that need them (stow -D <package> removes one)
+stow claude-extras
+stow claude-drink-reminder
 ```
 
 `stow claude` creates symlinks inside `~/.claude/` pointing into `~/dotfiles/claude/.claude/`.
